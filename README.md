@@ -328,7 +328,7 @@ If your reconciliation audit connects to replenishment planning, multi-warehouse
 
 - **[inventory-planning-reorder-point-excel](https://github.com/HyVoid/inventory-planning-reorder-point-excel)** — Forecasts replenishment needs by combining 30/90-day demand trends, supplier lead-time risk, MOQ purchasing recommendations, and working-capital exposure.
 - **[inventory-allocation-fulfillment-excel](https://github.com/HyVoid/inventory-allocation-fulfillment-excel)** — Reconciles physical stock, order reservations, in-transit containers, and open POs across multiple locations to calculate ATP feasibility and net procurement requirements.
-- **[Retail-and-Maquila-Inventory-Ledger](https://github.com/HyVoid/Retail-and-Maquila-Inventory-Ledger)** — Tracks event-driven stock movements, bulk-to-SKU breakdowns, categorized shrinkage (*merma*), and COGS valuation across warehouses and retail branches.
+- **[Multi-Store-Inventory-Ledger](https://github.com/HyVoid/Multi-Store-Inventory-Ledger)** — Tracks event-driven stock movements, bulk-to-SKU breakdowns, categorized shrinkage (*merma*), and COGS valuation across warehouses and retail branches.
 - **[Cross-Border-DTC-Inventory-Governance-Console](https://github.com/HyVoid/Cross-Border-DTC-Inventory-Governance-Console)** — Reconstructs true purchasing demand by isolating pre-order obligations and expected returns from raw sales data.
 - **[Retail-SKU-Concentration-Assortment-Diagnostic-Console](https://github.com/HyVoid/Retail-SKU-Concentration-Assortment-Diagnostic-Console)** — Identifies SKU concentration risk and assortment efficiency across retail product catalogs.
 
