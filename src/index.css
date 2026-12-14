@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Palette — Single Source of Truth (Zero Hardcoded Colors in Components) */
+  --bg: #F5F5F2;
+  --surface: #FFFFFF;
+  --brand: #051C2C;
+  --brand-inactive: rgba(5, 28, 44, 0.48);
+  --brand-subtle: rgba(5, 28, 44, 0.04);
+  --brand-track: rgba(5, 28, 44, 0.10);
+  --brand-sep: rgba(5, 28, 44, 0.12);
+  --brand-overlay: rgba(5, 28, 44, 0.40);
+  --accent: #2251FF;
+  --accent-soft: rgba(34, 81, 255, 0.06);
+  --muted: #888888;
+  --body-text: #1A1A2E;
+
+  /* Semantic — Restricted to Action-Required / Anomaly States Only */
+  --ok: #00C853;
+  --ok-soft: rgba(0, 200, 83, 0.08);
+  --danger: #D32F2F;
+  --danger-soft: rgba(211, 47, 47, 0.04);
+  --danger-pill-bg: rgba(211, 47, 47, 0.10);
+
+  /* Interactive & Structural Surfaces */
+  --input-bg: #FFFDE7;
+  --border: #E8E8E6;
+
+  /* Typography */
+  --font-heading: 'EB Garamond', Garamond, Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Type Scale & Tracking */
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-label: 0.06em;
+
+  /* Radius System */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 100px;
+
+  /* Layered Elevation Shadows (Max 3 Tiers per Page) */
+  --shadow-sm:
+    0 1px 2px rgba(5, 28, 44, 0.04),
+    0 2px 8px rgba(5, 28, 44, 0.06);
+  --shadow-md:
+    0 2px 4px rgba(5, 28, 44, 0.04),
+    0 8px 24px rgba(5, 28, 44, 0.08),
+    0 1px 0px rgba(255, 255, 255, 0.6) inset;
+  --shadow-lg:
+    0 4px 8px rgba(5, 28, 44, 0.06),
+    0 16px 48px rgba(5, 28, 44, 0.14),
+    0 1px 0px rgba(255, 255, 255, 0.5) inset;
+  --shadow-nav:
+    0 1px 3px rgba(5, 28, 44, 0.06),
+    0 1px 0px rgba(5, 28, 44, 0.06);
+
+  /* Motion System */
+  --ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1.0);
+  --ease-decel: cubic-bezier(0.0, 0.0, 0.2, 1.0);
+  --ease-accel: cubic-bezier(0.4, 0.0, 1.0, 1.0);
+  --dur-fast: 150ms;
+  --dur-view: 220ms;
+  --dur-normal: 250ms;
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--body-text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--body-text);
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* View Switch Entrance Animation (220ms) */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-animate-in {
+  animation: fadeUp var(--dur-view) var(--ease-decel) both;
+}
+
+/* Institutional Minimalist Card — Shadow-based depth, no outer border */
+.tw-card {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--dur-normal) var(--ease-spring),
+    box-shadow var(--dur-normal) var(--ease-standard);
+}
+
+.tw-card-hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.tw-table-card {
+  background-color: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* Insight / Actionable Recommendation Block */
+.tw-insight-block {
+  background-color: var(--brand-subtle);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+/* Editable Input Cells */
+.tw-input {
+  background-color: var(--input-bg);
+  color: var(--brand);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+}
+
+.tw-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+/* Pill Status Badges */
+.tw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.tw-badge-neutral {
+  background-color: var(--brand-subtle);
+  color: var(--muted);
+}
+
+.tw-badge-danger {
+  background-color: var(--danger-pill-bg);
+  color: var(--danger);
+}
+
+.tw-badge-ok {
+  background-color: var(--ok-soft);
+  color: var(--ok);
+}
+
+/* Clickable Status / Matrix Cells */
+.tw-interactive-cell {
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-standard),
+    filter var(--dur-fast) var(--ease-standard);
+}
+
+.tw-interactive-cell:hover {
+  transform: scale(1.04);
+  filter: brightness(0.95);
+}
+
+.tw-interactive-cell:active {
+  transform: scale(0.97);
+}
+
+/* Buttons */
+.tw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.tw-btn:active {
+  transform: scale(0.97);
+}
+
+.tw-btn:focus-visible,
+.tw-tab:focus-visible,
+.tw-interactive-cell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tw-btn-secondary {
+  background-color: var(--surface);
+  color: var(--brand);
+  box-shadow: var(--shadow-sm);
+}
+
+.tw-btn-secondary:hover {
+  background-color: var(--brand-subtle);
+}
+
+.tw-btn-primary {
+  background-color: var(--brand);
+  color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.tw-btn-primary:hover {
+  filter: brightness(1.15);
+}
+
+.tw-btn-accent {
+  background-color: var(--accent);
+  color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.tw-btn-accent:hover {
+  filter: brightness(1.08);
+}
+
+.tw-btn-danger {
+  background-color: var(--danger);
+  color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.tw-btn-danger:hover {
+  filter: brightness(1.08);
+}
+
+/* Tables — Horizontal Borders Only */
+.tw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tw-table thead th {
+  background-color: var(--brand-subtle);
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  font-size: 11px;
+  font-weight: 600;
+  height: 44px;
+  padding: 0 14px;
+  border-bottom: 2px solid var(--brand-sep);
+  white-space: nowrap;
+}
+
+.tw-table tbody td {
+  height: 42px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.tw-table-compact thead th {
+  padding: 0 9px;
+  font-size: 10.5px;
+}
+
+.tw-table-compact tbody td,
+.tw-table-compact tfoot td {
+  padding: 6px 9px;
+  font-size: 12.5px;
+}
+
+.tw-table tbody tr:nth-child(even) {
+  background-color: var(--bg);
+}
+
+.tw-table tbody tr:nth-child(odd) {
+  background-color: var(--surface);
+}
+
+.tw-table tbody tr.tw-row-anomaly {
+  background-color: var(--danger-soft);
+}
+
+/* Inline Data Bar */
+.tw-databar-track {
+  width: 100%;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-track);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.tw-databar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  transition: width var(--dur-normal) var(--ease-standard);
+}
+
+/* Modal Backdrop — Only Surface Permitted to Use backdrop-filter */
+.tw-modal-backdrop {
+  background-color: var(--brand-overlay);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-animate-in,
+  .tw-card,
+  .tw-interactive-cell,
+  .tw-btn,
+  .tw-databar-fill {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

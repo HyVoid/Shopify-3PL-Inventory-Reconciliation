@@ -1,0 +1,6 @@
+{
+  "name": "Theseus Workshop — Multi-Node Inventory Reconciliation",
+  "description": "Multi-node inventory reconciliation and shrinkage financial loss analysis across Shopify, WMS, and 3PL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
