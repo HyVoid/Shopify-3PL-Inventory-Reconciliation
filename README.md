@@ -30,7 +30,6 @@ The **Browser Demo** (hosted via GitHub Pages) is a lightweight trial experience
 | **COGS Shrinkage Valuation & Top 10 Ranking** | Representative output | Automated dollar exposure calculation, 3PL vs. internal discrepancy rates, and Top 10 Loss-Value SKU dashboard |
 | **Formula Transparency & Macro-Free Design** | Fixed web interface | Inspectable native Excel formulas; zero VBA macros or external add-ins required |
 
-*Optional layout preview:* You can also inspect the static worksheet structure via the [Google Sheets Spreadsheet Preview](https://docs.google.com/spreadsheets/d/1Q3asoANhefbhf7J_u2f25mcqMxDa-jhn/edit?usp=sharing&ouid=108770714531989318327&rtpof=true&sd=true). *Compatibility note: Google Sheets may display preview-only `#NAME?` warnings due to Excel formula differences; download and open the `.xlsx` file in Microsoft Excel for full functionality. Current pricing, licensing, and delivery terms for the Excel workbook are listed on the [official product page](https://www.theseusworkshop.com/l/ddongr?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=inventory-reconciliation-shrinkage).*
 
 ---
 
