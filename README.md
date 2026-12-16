@@ -222,7 +222,7 @@ Raw Export -> TRIM / UPPER Normalization -> Standard SKU Key -> Cross-System Loo
 
 ### Browser Trial Architecture vs. Excel Workbook
 
-The GitHub Pages trial (`https://hyvoid.github.io/MULTI-NODE-INVENTORY-RECONCILIATION/`) provides a client-side interactive walkthrough demonstrating 3-way SKU reconciliation and COGS-weighted variance ranking on sample records. It does not replicate the six-worksheet Excel workbook, isolated multi-system CSV paste zones, full `Config_Master` threshold controls, or local monthly `.xlsx` archiving.
+The GitHub Pages trial (`https://hyvoid.github.io/multi-node-inventory-reconciliation-abandonded/`) provides a client-side interactive walkthrough demonstrating 3-way SKU reconciliation and COGS-weighted variance ranking on sample records. It does not replicate the six-worksheet Excel workbook, isolated multi-system CSV paste zones, full `Config_Master` threshold controls, or local monthly `.xlsx` archiving.
 
 ### Illustrative Worked Example
 
